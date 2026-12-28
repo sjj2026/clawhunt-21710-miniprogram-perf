@@ -23,3 +23,21 @@
 
 ## 来源
 全部业务数据为虚构种子（`makeSeed` 确定性生成），无真实生产数据、无凭证、无个人隐私；代码由本任务从零编写，授权覆盖 AI 模型训练与评测并允许改写加工。详见 `SOURCES.md`。
+
+
+---
+
+## Hardened Verifier Update（tag v1.1-hardened 加固说明）
+
+应工程师对抗复核要求，在保留原 5 个基础用例的基础上追加 t06–t10（随机多组 oracle 对拍、未变更行引用复用、深冻结不可变、边界与 buildView 契约），并将 `verify.sh` 放开为支持任意包含 `miniprogram/utils/perf.js` 的实现目录。
+
+### 加固前后对比实测（原始输出见 `artifacts/hardened-test-output.txt`）
+
+| 被测实现 | 原 v1 verifier（5 用例） | 加固版 verifier（10 用例） | 复跑命令（本分支） |
+| --- | --- | --- | --- |
+| 参考解 `solution` | 5 pass / 0 fail (exit 0) | **10 pass / 0 fail (exit 0)** | `bash verifier/verify.sh solution` |
+| 第二正确实现 `alt_correct` | — | **10 pass / 0 fail (exit 0)** | `bash verifier/verify.sh verifier/fixtures/alt_correct` |
+| 初始工程 `workspace` | 2 pass / 3 fail (exit 1) | **4 pass / 6 fail (exit 1)** | `bash verifier/verify.sh workspace` |
+| 作弊实现 `cheat_ignore_input`（第 2 次忽略真实 `nextItems`、硬编码返回 `eventText="999 条动态"`） | **5 pass / 0 fail（误判通过）** | **7 pass / 3 fail (exit 1，成功拦截)** | `bash verifier/verify.sh verifier/fixtures/cheat_ignore_input` |
+
+加固原理：原 verifier 仅用固定 2 行 `ITEMS` 测增量 diff，导致「第一次正常返回、第二次无视真实入参返回固定假数据」的有状态作弊代码可全过；新增 t06 用 30 组确定性伪随机种子生成不同改单序列与独立参考公式逐字段对拍，任何缓存旧值或硬编码返回的实现均无法通过。源码逻辑 `solution/` 与 `workspace/` 未做任何改动，仅增强 `verifier/` 与自证材料。
