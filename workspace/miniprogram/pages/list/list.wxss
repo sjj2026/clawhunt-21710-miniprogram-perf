@@ -1,0 +1,6 @@
+.page { padding: 24rpx; background: #f5f6f8; }
+.row { display: flex; flex-direction: column; padding: 20rpx; margin-bottom: 16rpx; background: #ffffff; border-radius: 12rpx; }
+.code { font-size: 24rpx; color: #888888; }
+.title { font-size: 30rpx; color: #222222; }
+.badge { font-size: 24rpx; color: #1f6feb; }
+.event { font-size: 22rpx; color: #999999; }

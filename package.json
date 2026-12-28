@@ -1,0 +1,1 @@
+{"name": "task-21710", "private": true, "type": "module", "scripts": {"test": "node --test verifier/verify.test.mjs"}}

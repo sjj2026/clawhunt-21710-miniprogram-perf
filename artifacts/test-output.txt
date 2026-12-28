@@ -1,0 +1,153 @@
+$ bash verifier/verify.sh   # solution
+exit=0
+TAP version 13
+# Subtest: case1 首屏全量渲染且字段齐全
+ok 1 - case1 首屏全量渲染且字段齐全
+  ---
+  duration_ms: 42.653041
+  type: 'test'
+  ...
+# Subtest: case2 增量更新复用旧行引用、仅变更行计数
+ok 2 - case2 增量更新复用旧行引用、仅变更行计数
+  ---
+  duration_ms: 9.237373
+  type: 'test'
+  ...
+# Subtest: case3 未变化行保持同一对象引用（避免无意义 setData）
+ok 3 - case3 未变化行保持同一对象引用（避免无意义 setData）
+  ---
+  duration_ms: 9.162944
+  type: 'test'
+  ...
+# Subtest: case4 稳定 trackKey 与分页阈值
+ok 4 - case4 稳定 trackKey 与分页阈值
+  ---
+  duration_ms: 9.885794
+  type: 'test'
+  ...
+# Subtest: case5 页面使用 diffRows、WXML 绑定 rows 且 WXSS 只用 rpx
+ok 5 - case5 页面使用 diffRows、WXML 绑定 rows 且 WXSS 只用 rpx
+  ---
+  duration_ms: 21.638398
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 162.686336
+
+$ bash verifier/verify.sh workspace   # initial workspace
+exit=1
+TAP version 13
+# Subtest: case1 首屏全量渲染且字段齐全
+ok 1 - case1 首屏全量渲染且字段齐全
+  ---
+  duration_ms: 33.502542
+  type: 'test'
+  ...
+# Subtest: case2 增量更新复用旧行引用、仅变更行计数
+not ok 2 - case2 增量更新复用旧行引用、仅变更行计数
+  ---
+  duration_ms: 9.479758
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710/repo/verifier/verify.test.mjs:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    只有新增行与变更行计入 changed
+    
+    3 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710/repo/verifier/verify.test.mjs:38:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: case3 未变化行保持同一对象引用（避免无意义 setData）
+not ok 3 - case3 未变化行保持同一对象引用（避免无意义 setData）
+  ---
+  duration_ms: 9.358134
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710/repo/verifier/verify.test.mjs:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Values have same structure but are not reference-equal:
+    
+    {
+      badge: '待受理',
+      code: 'WO-0001',
+      eventText: '3 条动态',
+      id: 1,
+      owner: '王敏',
+      title: '空压机异响'
+    }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    id: 1
+    code: 'WO-0001'
+    title: '空压机异响'
+    owner: '王敏'
+    badge: '待受理'
+    eventText: '3 条动态'
+  actual:
+    id: 1
+    code: 'WO-0001'
+    title: '空压机异响'
+    owner: '王敏'
+    badge: '待受理'
+    eventText: '3 条动态'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710/repo/verifier/verify.test.mjs:46:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: case4 稳定 trackKey 与分页阈值
+not ok 4 - case4 稳定 trackKey 与分页阈值
+  ---
+  duration_ms: 9.171346
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710/repo/verifier/verify.test.mjs:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'row-1' !== 'rows[1]'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'rows[1]'
+  actual: 'row-1'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710/repo/verifier/verify.test.mjs:51:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: case5 页面使用 diffRows、WXML 绑定 rows 且 WXSS 只用 rpx
+ok 5 - case5 页面使用 diffRows、WXML 绑定 rows 且 WXSS 只用 rpx
+  ---
+  duration_ms: 20.555029
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 147.816433
+

@@ -1,0 +1,9 @@
+<view class="page">
+  <text class="total">共 {{total}} 条</text>
+  <view wx:for="{{rows}}" wx:key="id" class="row">
+    <text class="code">{{item.code}}</text>
+    <text class="title">{{item.title}}</text>
+    <text class="badge">{{item.badge}}</text>
+    <text class="event">{{item.eventText}}</text>
+  </view>
+</view>
