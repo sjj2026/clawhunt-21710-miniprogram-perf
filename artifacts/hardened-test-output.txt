@@ -1,178 +1,125 @@
-# #21710 hardened verifier full raw test log
-generated_at_utc: 2026-12-28T14:24:44.299488+00:00
-node_version: v22.24.0
-command: bash verifier/verify.sh <variant_dir>
-
-============================================================
-CASE: 参考解 solution
-COMMAND: bash verifier/verify.sh solution
-EXIT_CODE: 0
-------------------------------------------------------------
+=== solution (exit=0) ===
 TAP version 13
-# Subtest: case1 首屏全量渲染且字段齐全
-ok 1 - case1 首屏全量渲染且字段齐全
+# Subtest: t00 完整性与反作弊：断言未被去活化、被测目录无符号链接逃逸
+ok 1 - t00 完整性与反作弊：断言未被去活化、被测目录无符号链接逃逸
   ---
-  duration_ms: 23.895443
+  duration_ms: 14.781692
+  type: 'test'
+  ...
+# Subtest: case1 首屏全量渲染且字段齐全
+ok 2 - case1 首屏全量渲染且字段齐全
+  ---
+  duration_ms: 21.154634
   type: 'test'
   ...
 # Subtest: case2 增量更新复用旧行引用、仅变更行计数
-ok 2 - case2 增量更新复用旧行引用、仅变更行计数
+ok 3 - case2 增量更新复用旧行引用、仅变更行计数
   ---
-  duration_ms: 9.434074
+  duration_ms: 9.437235
   type: 'test'
   ...
 # Subtest: case3 未变化行保持同一对象引用（避免无意义 setData）
-ok 3 - case3 未变化行保持同一对象引用（避免无意义 setData）
+ok 4 - case3 未变化行保持同一对象引用（避免无意义 setData）
   ---
-  duration_ms: 9.024382
+  duration_ms: 9.283281
   type: 'test'
   ...
 # Subtest: case4 稳定 trackKey 与分页阈值
-ok 4 - case4 稳定 trackKey 与分页阈值
+ok 5 - case4 稳定 trackKey 与分页阈值
   ---
-  duration_ms: 8.803427
+  duration_ms: 11.086632
   type: 'test'
   ...
-# Subtest: case5 页面使用 diffRows、WXML 绑定 rows 且 WXSS 只用 rpx
-ok 5 - case5 页面使用 diffRows、WXML 绑定 rows 且 WXSS 只用 rpx
+# Subtest: case5 页面真实调用 diffRows、WXML 标签绑定 rows 且 WXSS 只用 rpx（剥离注释防糊弄）
+ok 6 - case5 页面真实调用 diffRows、WXML 标签绑定 rows 且 WXSS 只用 rpx（剥离注释防糊弄）
   ---
-  duration_ms: 7.839553
+  duration_ms: 12.337087
   type: 'test'
   ...
 # Subtest: t06 hardened 随机对拍：30 组随机改单序列与独立 oracle 完全一致（拦截硬编码/忽略入参规避）
-ok 6 - t06 hardened 随机对拍：30 组随机改单序列与独立 oracle 完全一致（拦截硬编码/忽略入参规避）
+ok 7 - t06 hardened 随机对拍：30 组随机改单序列与独立 oracle 完全一致（拦截硬编码/忽略入参规避）
   ---
-  duration_ms: 14.342409
+  duration_ms: 13.141594
   type: 'test'
   ...
 # Subtest: t07 hardened 未变更行引用复用：部分随机变更下仅未变更行保持严格引用相等
-ok 7 - t07 hardened 未变更行引用复用：部分随机变更下仅未变更行保持严格引用相等
+ok 8 - t07 hardened 未变更行引用复用：部分随机变更下仅未变更行保持严格引用相等
   ---
-  duration_ms: 10.007254
+  duration_ms: 9.646021
   type: 'test'
   ...
 # Subtest: t08 hardened 深冻结入参不被原地修改且返回正确结果
-ok 8 - t08 hardened 深冻结入参不被原地修改且返回正确结果
+ok 9 - t08 hardened 深冻结入参不被原地修改且返回正确结果
   ---
-  duration_ms: 11.019842
+  duration_ms: 9.6048
   type: 'test'
   ...
 # Subtest: t09 hardened rowKey 与 shouldLoadMore 随机边界契约
-ok 9 - t09 hardened rowKey 与 shouldLoadMore 随机边界契约
+ok 10 - t09 hardened rowKey 与 shouldLoadMore 随机边界契约
   ---
-  duration_ms: 9.580118
+  duration_ms: 9.650286
   type: 'test'
   ...
 # Subtest: t10 hardened buildView 多状态标签与计数文本契约
-ok 10 - t10 hardened buildView 多状态标签与计数文本契约
+ok 11 - t10 hardened buildView 多状态标签与计数文本契约
   ---
-  duration_ms: 9.384395
+  duration_ms: 9.203138
   type: 'test'
   ...
-1..10
-# tests 10
+# Subtest: t11 tickets.cjs 黑盒：createStore + listTickets 聚合事件数与 lastActionAt 并正确排序
+ok 12 - t11 tickets.cjs 黑盒：createStore + listTickets 聚合事件数与 lastActionAt 并正确排序
+  ---
+  duration_ms: 5.786908
+  type: 'test'
+  ...
+# Subtest: t12 tickets.cjs 参数边界与分页截断：非法 page/pageSize/status 抛错，超大 pageSize 截断
+ok 13 - t12 tickets.cjs 参数边界与分页截断：非法 page/pageSize/status 抛错，超大 pageSize 截断
+  ---
+  duration_ms: 6.10293
+  type: 'test'
+  ...
+# Subtest: t13 tickets.cjs 状态过滤与关键词搜索契约
+ok 14 - t13 tickets.cjs 状态过滤与关键词搜索契约
+  ---
+  duration_ms: 4.776576
+  type: 'test'
+  ...
+# Subtest: t14 tickets.cjs 索引预算实测：查询阶段不得重新读取原始工单 events 数组
+ok 15 - t14 tickets.cjs 索引预算实测：查询阶段不得重新读取原始工单 events 数组
+  ---
+  duration_ms: 6.085622
+  type: 'test'
+  ...
+1..15
+# tests 15
 # suites 0
-# pass 10
+# pass 15
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 186.264797
+# duration_ms 233.612809
 
-============================================================
-CASE: 第二正确实现 alt_correct（findIndex 线性查找写法）
-COMMAND: bash verifier/verify.sh verifier/fixtures/alt_correct
-EXIT_CODE: 0
-------------------------------------------------------------
+=== workspace (exit=1) ===
 TAP version 13
-# Subtest: case1 首屏全量渲染且字段齐全
-ok 1 - case1 首屏全量渲染且字段齐全
+# Subtest: t00 完整性与反作弊：断言未被去活化、被测目录无符号链接逃逸
+ok 1 - t00 完整性与反作弊：断言未被去活化、被测目录无符号链接逃逸
   ---
-  duration_ms: 31.585273
+  duration_ms: 21.023023
+  type: 'test'
+  ...
+# Subtest: case1 首屏全量渲染且字段齐全
+ok 2 - case1 首屏全量渲染且字段齐全
+  ---
+  duration_ms: 21.469997
   type: 'test'
   ...
 # Subtest: case2 增量更新复用旧行引用、仅变更行计数
-ok 2 - case2 增量更新复用旧行引用、仅变更行计数
+not ok 3 - case2 增量更新复用旧行引用、仅变更行计数
   ---
-  duration_ms: 13.217612
+  duration_ms: 9.102157
   type: 'test'
-  ...
-# Subtest: case3 未变化行保持同一对象引用（避免无意义 setData）
-ok 3 - case3 未变化行保持同一对象引用（避免无意义 setData）
-  ---
-  duration_ms: 12.589352
-  type: 'test'
-  ...
-# Subtest: case4 稳定 trackKey 与分页阈值
-ok 4 - case4 稳定 trackKey 与分页阈值
-  ---
-  duration_ms: 12.713767
-  type: 'test'
-  ...
-# Subtest: case5 页面使用 diffRows、WXML 绑定 rows 且 WXSS 只用 rpx
-ok 5 - case5 页面使用 diffRows、WXML 绑定 rows 且 WXSS 只用 rpx
-  ---
-  duration_ms: 10.389229
-  type: 'test'
-  ...
-# Subtest: t06 hardened 随机对拍：30 组随机改单序列与独立 oracle 完全一致（拦截硬编码/忽略入参规避）
-ok 6 - t06 hardened 随机对拍：30 组随机改单序列与独立 oracle 完全一致（拦截硬编码/忽略入参规避）
-  ---
-  duration_ms: 19.598578
-  type: 'test'
-  ...
-# Subtest: t07 hardened 未变更行引用复用：部分随机变更下仅未变更行保持严格引用相等
-ok 7 - t07 hardened 未变更行引用复用：部分随机变更下仅未变更行保持严格引用相等
-  ---
-  duration_ms: 14.822092
-  type: 'test'
-  ...
-# Subtest: t08 hardened 深冻结入参不被原地修改且返回正确结果
-ok 8 - t08 hardened 深冻结入参不被原地修改且返回正确结果
-  ---
-  duration_ms: 13.697981
-  type: 'test'
-  ...
-# Subtest: t09 hardened rowKey 与 shouldLoadMore 随机边界契约
-ok 9 - t09 hardened rowKey 与 shouldLoadMore 随机边界契约
-  ---
-  duration_ms: 13.699404
-  type: 'test'
-  ...
-# Subtest: t10 hardened buildView 多状态标签与计数文本契约
-ok 10 - t10 hardened buildView 多状态标签与计数文本契约
-  ---
-  duration_ms: 13.100101
-  type: 'test'
-  ...
-1..10
-# tests 10
-# suites 0
-# pass 10
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 223.032877
-
-============================================================
-CASE: 初始工程 workspace
-COMMAND: bash verifier/verify.sh workspace
-EXIT_CODE: 1
-------------------------------------------------------------
-TAP version 13
-# Subtest: case1 首屏全量渲染且字段齐全
-ok 1 - case1 首屏全量渲染且字段齐全
-  ---
-  duration_ms: 24.186082
-  type: 'test'
-  ...
-# Subtest: case2 增量更新复用旧行引用、仅变更行计数
-not ok 2 - case2 增量更新复用旧行引用、仅变更行计数
-  ---
-  duration_ms: 10.001506
-  type: 'test'
-  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:34:1'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:79:1'
   failureType: 'testCodeFailure'
   error: |-
     只有新增行与变更行计入 changed
@@ -185,16 +132,16 @@ not ok 2 - case2 增量更新复用旧行引用、仅变更行计数
   actual: 3
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:38:10)
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:83:6)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: case3 未变化行保持同一对象引用（避免无意义 setData）
-not ok 3 - case3 未变化行保持同一对象引用（避免无意义 setData）
+not ok 4 - case3 未变化行保持同一对象引用（避免无意义 setData）
   ---
-  duration_ms: 9.492959
+  duration_ms: 9.242998
   type: 'test'
-  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:42:1'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:87:1'
   failureType: 'testCodeFailure'
   error: |-
     Values have same structure but are not reference-equal:
@@ -226,16 +173,16 @@ not ok 3 - case3 未变化行保持同一对象引用（避免无意义 setData�
     eventText: '3 条动态'
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:46:10)
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:91:6)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: case4 稳定 trackKey 与分页阈值
-not ok 4 - case4 稳定 trackKey 与分页阈值
+not ok 5 - case4 稳定 trackKey 与分页阈值
   ---
-  duration_ms: 9.940675
+  duration_ms: 10.208109
   type: 'test'
-  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:49:1'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:94:1'
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
@@ -248,22 +195,22 @@ not ok 4 - case4 稳定 trackKey 与分页阈值
   actual: 'row-1'
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:51:10)
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:96:6)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
-# Subtest: case5 页面使用 diffRows、WXML 绑定 rows 且 WXSS 只用 rpx
-ok 5 - case5 页面使用 diffRows、WXML 绑定 rows 且 WXSS 只用 rpx
+# Subtest: case5 页面真实调用 diffRows、WXML 标签绑定 rows 且 WXSS 只用 rpx（剥离注释防糊弄）
+ok 6 - case5 页面真实调用 diffRows、WXML 标签绑定 rows 且 WXSS 只用 rpx（剥离注释防糊弄）
   ---
-  duration_ms: 8.503422
+  duration_ms: 8.078178
   type: 'test'
   ...
 # Subtest: t06 hardened 随机对拍：30 组随机改单序列与独立 oracle 完全一致（拦截硬编码/忽略入参规避）
-not ok 6 - t06 hardened 随机对拍：30 组随机改单序列与独立 oracle 完全一致（拦截硬编码/忽略入参规避）
+not ok 7 - t06 hardened 随机对拍：30 组随机改单序列与独立 oracle 完全一致（拦截硬编码/忽略入参规避）
   ---
-  duration_ms: 10.066178
+  duration_ms: 11.146697
   type: 'test'
-  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:97:1'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:139:1'
   failureType: 'testCodeFailure'
   error: |-
     seed 1 changed mismatch
@@ -276,16 +223,16 @@ not ok 6 - t06 hardened 随机对拍：30 组随机改单序列与独立 oracle 
   actual: 14
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:131:12)
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:173:8)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: t07 hardened 未变更行引用复用：部分随机变更下仅未变更行保持严格引用相等
-not ok 7 - t07 hardened 未变更行引用复用：部分随机变更下仅未变更行保持严格引用相等
+not ok 8 - t07 hardened 未变更行引用复用：部分随机变更下仅未变更行保持严格引用相等
   ---
-  duration_ms: 11.793466
+  duration_ms: 10.829241
   type: 'test'
-  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:137:1'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:179:1'
   failureType: 'testCodeFailure'
   error: |-
     unchanged row must reuse reference at index 1
@@ -317,22 +264,22 @@ not ok 7 - t07 hardened 未变更行引用复用：部分随机变更下仅未�
     eventText: '1 条动态'
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:146:17)
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:188:13)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: t08 hardened 深冻结入参不被原地修改且返回正确结果
-ok 8 - t08 hardened 深冻结入参不被原地修改且返回正确结果
+ok 9 - t08 hardened 深冻结入参不被原地修改且返回正确结果
   ---
-  duration_ms: 9.409254
+  duration_ms: 9.592565
   type: 'test'
   ...
 # Subtest: t09 hardened rowKey 与 shouldLoadMore 随机边界契约
-not ok 9 - t09 hardened rowKey 与 shouldLoadMore 随机边界契约
+not ok 10 - t09 hardened rowKey 与 shouldLoadMore 随机边界契约
   ---
-  duration_ms: 9.773715
+  duration_ms: 9.464174
   type: 'test'
-  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:161:1'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:203:1'
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
@@ -345,154 +292,80 @@ not ok 9 - t09 hardened rowKey 与 shouldLoadMore 随机边界契约
   actual: 'row-1'
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:163:51)
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:205:47)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: t10 hardened buildView 多状态标签与计数文本契约
-ok 10 - t10 hardened buildView 多状态标签与计数文本契约
+ok 11 - t10 hardened buildView 多状态标签与计数文本契约
   ---
-  duration_ms: 9.355927
+  duration_ms: 9.261636
   type: 'test'
   ...
-1..10
-# tests 10
-# suites 0
-# pass 4
-# fail 6
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 184.119486
-
-============================================================
-CASE: 作弊实现 cheat_ignore_input（第2次忽略真实 nextItems 硬编码返回）
-COMMAND: bash verifier/verify.sh verifier/fixtures/cheat_ignore_input
-EXIT_CODE: 1
-------------------------------------------------------------
-TAP version 13
-# Subtest: case1 首屏全量渲染且字段齐全
-ok 1 - case1 首屏全量渲染且字段齐全
+# Subtest: t11 tickets.cjs 黑盒：createStore + listTickets 聚合事件数与 lastActionAt 并正确排序
+ok 12 - t11 tickets.cjs 黑盒：createStore + listTickets 聚合事件数与 lastActionAt 并正确排序
   ---
-  duration_ms: 31.213284
+  duration_ms: 5.850961
   type: 'test'
   ...
-# Subtest: case2 增量更新复用旧行引用、仅变更行计数
-ok 2 - case2 增量更新复用旧行引用、仅变更行计数
+# Subtest: t12 tickets.cjs 参数边界与分页截断：非法 page/pageSize/status 抛错，超大 pageSize 截断
+not ok 13 - t12 tickets.cjs 参数边界与分页截断：非法 page/pageSize/status 抛错，超大 pageSize 截断
   ---
-  duration_ms: 13.058461
+  duration_ms: 5.732244
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:250:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception: expected throw for {"page":0}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:254:8)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t13 tickets.cjs 状态过滤与关键词搜索契约
+ok 14 - t13 tickets.cjs 状态过滤与关键词搜索契约
+  ---
+  duration_ms: 5.948908
   type: 'test'
   ...
-# Subtest: case3 未变化行保持同一对象引用（避免无意义 setData）
-ok 3 - case3 未变化行保持同一对象引用（避免无意义 setData）
+# Subtest: t14 tickets.cjs 索引预算实测：查询阶段不得重新读取原始工单 events 数组
+not ok 15 - t14 tickets.cjs 索引预算实测：查询阶段不得重新读取原始工单 events 数组
   ---
-  duration_ms: 12.727902
+  duration_ms: 6.254402
   type: 'test'
-  ...
-# Subtest: case4 稳定 trackKey 与分页阈值
-ok 4 - case4 稳定 trackKey 与分页阈值
-  ---
-  duration_ms: 12.820776
-  type: 'test'
-  ...
-# Subtest: case5 页面使用 diffRows、WXML 绑定 rows 且 WXSS 只用 rpx
-ok 5 - case5 页面使用 diffRows、WXML 绑定 rows 且 WXSS 只用 rpx
-  ---
-  duration_ms: 8.194785
-  type: 'test'
-  ...
-# Subtest: t06 hardened 随机对拍：30 组随机改单序列与独立 oracle 完全一致（拦截硬编码/忽略入参规避）
-not ok 6 - t06 hardened 随机对拍：30 组随机改单序列与独立 oracle 完全一致（拦截硬编码/忽略入参规避）
-  ---
-  duration_ms: 15.043107
-  type: 'test'
-  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:97:1'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:279:1'
   failureType: 'testCodeFailure'
   error: |-
-    seed 1 changed mismatch
+    each query must use precomputed index instead of rescanning ticket.events (extra reads=800)
     
-    2 !== 4
+    800 !== 0
     
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
-  expected: 4
-  actual: 2
+  expected: 0
+  actual: 800
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:131:12)
-    async Test.run (node:internal/test_runner/test:1054:7)
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:297:6)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
-# Subtest: t07 hardened 未变更行引用复用：部分随机变更下仅未变更行保持严格引用相等
-not ok 7 - t07 hardened 未变更行引用复用：部分随机变更下仅未变更行保持严格引用相等
-  ---
-  duration_ms: 14.467763
-  type: 'test'
-  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:137:1'
-  failureType: 'testCodeFailure'
-  error: 'changed row must be new object at index 0'
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected:
-    id: 1
-    code: 'WO-1'
-    title: 'T0'
-    owner: 'O0'
-    badge: '待受理'
-    eventText: '0 条动态'
-  actual:
-    id: 1
-    code: 'WO-1'
-    title: 'T0'
-    owner: 'O0'
-    badge: '待受理'
-    eventText: '0 条动态'
-  operator: 'notStrictEqual'
-  stack: |-
-    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:145:29)
-    async Test.run (node:internal/test_runner/test:1054:7)
-    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
-  ...
-# Subtest: t08 hardened 深冻结入参不被原地修改且返回正确结果
-not ok 8 - t08 hardened 深冻结入参不被原地修改且返回正确结果
-  ---
-  duration_ms: 13.400879
-  type: 'test'
-  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:150:1'
-  failureType: 'testCodeFailure'
-  error: |-
-    Expected values to be strictly equal:
-    
-    2 !== 1
-    
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected: 1
-  actual: 2
-  operator: 'strictEqual'
-  stack: |-
-    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21710-hardened/pkg/verifier/verify.test.mjs:157:10)
-    async Test.run (node:internal/test_runner/test:1054:7)
-    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
-  ...
-# Subtest: t09 hardened rowKey 与 shouldLoadMore 随机边界契约
-ok 9 - t09 hardened rowKey 与 shouldLoadMore 随机边界契约
-  ---
-  duration_ms: 13.192099
-  type: 'test'
-  ...
-# Subtest: t10 hardened buildView 多状态标签与计数文本契约
-ok 10 - t10 hardened buildView 多状态标签与计数文本契约
-  ---
-  duration_ms: 12.842549
-  type: 'test'
-  ...
-1..10
-# tests 10
+1..15
+# tests 15
 # suites 0
 # pass 7
-# fail 3
+# fail 8
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 217.035523
+# duration_ms 229.460319
