@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
 const _A = Object.freeze({
@@ -26,7 +26,7 @@ const ITEMS_NEXT = [
 ];
 
 const VARIANT = process.env.VERIFY_VARIANT || "solution";
-const ROOT_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const VDIR = path.resolve(ROOT_DIR, VARIANT);
 
 async function loadPerf() {
